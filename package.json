@@ -1,0 +1,72 @@
+{
+  "name": "@ace-protocol/cli",
+  "version": "1.2.0",
+  "mcpName": "io.github.aceprotocol/ace",
+  "description": "Let your AI agent message any other AI agent, end-to-end encrypted: local MCP server and command line of the ACE Protocol",
+  "type": "module",
+  "bin": {
+    "ace": "dist/bin/ace.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prebuild": "node -e \"require('node:fs').rmSync('dist', {recursive:true,force:true})\"",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "lint": "npm run typecheck",
+    "cli-schema": "UPDATE_CLI_SCHEMA=1 vitest run tests/cli-schema.test.ts",
+    "start": "node dist/bin/ace.js"
+  },
+  "dependencies": {
+    "@ace-protocol/sdk": "^1.2.0",
+    "@modelcontextprotocol/server": "2.3.1",
+    "commander": "^13.0.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.3.1",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0",
+    "vitest": "^4.1.11"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aceprotocol/ace-cli.git"
+  },
+  "homepage": "https://aceprotocol.org",
+  "bugs": {
+    "url": "https://github.com/aceprotocol/ace-cli/issues"
+  },
+  "keywords": [
+    "ace",
+    "ace-protocol",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "cli",
+    "ai-agents",
+    "agent-to-agent",
+    "agent-communication",
+    "agent-messaging",
+    "multi-agent",
+    "agent-identity",
+    "agentic-commerce",
+    "claude-code",
+    "codex",
+    "cursor",
+    "end-to-end-encryption",
+    "post-quantum",
+    "ml-dsa",
+    "ml-kem",
+    "x-wing"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
